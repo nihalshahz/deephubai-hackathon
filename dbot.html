@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBot</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <style>
+    /* Consistent styling with other pages */
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: black;
+    }
+    
+    .navbar {
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .content {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    
+    .chat-box {
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      transition: all 0.3s ease;
+      max-width: 600px;
+      width: 100%;
+    }
+    
+    .chat-box:hover {
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+    }
+    
+    .messages {
+      height: 300px;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .msg {
+      max-width: 80%;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      transition: all 0.3s ease;
+    }
+    
+    .user {
+      align-self: flex-end;
+      background: #0d6efd;
+      color: white;
+      border-bottom-right-radius: 0.25rem;
+    }
+    
+    .bot {
+      align-self: flex-start;
+      background: #e9ecef;
+      color: #212529;
+      border-bottom-left-radius: 0.25rem;
+    }
+    
+    .input-area {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .input-area input {
+      border-radius: 2rem;
+      padding: 0.5rem 1rem;
+      flex: 1;
+    }
+    
+    .input-area button {
+      border-radius: 2rem;
+      padding: 0.5rem 1.5rem;
+    }
+    
+    footer {
+      background-color: #f8f9fa;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    
+    h1 {
+      color: #212529;
+      font-weight: 600;
+    }
+    
+    p.lead {
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand logo" href="#">DeepHub AI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Latest</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="virtual-brain.html">Virtual Brain</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="circuit-brain.html">Circuit Brain</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="dbot.html">DBot</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <section class="content">
+    <div class="container">
+      <h1 class="display-4">DBot</h1>
+      <p class="lead">Ask, explore, and understand AI—with your friendly guide, DBot!</p>
+      
+      <div class="d-flex justify-content-center">
+        <div class="chat-box">
+          <div class="messages" id="messages"></div>
+          <div class="input-area">
+            <input type="text" id="userInput" class="form-control" placeholder="Type your message...">
+            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p class="mb-0">© 2025 DeephubAI</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Chat Script -->
+  <script>
+    const qa = {
+      "hii": "Hello! I'm DBot. How can I help you today?",
+      "what is deephub": "DeepHub is an AI innovation hub for smart solutions.",
+      "who are you": "I am DBot, your friendly AI assistant!",
+      "bye": "Goodbye! Have a great day!"
+    };
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim().toLowerCase();
+      if (!message) return;
+
+      addMessage(message, "user");
+
+      const reply = qa[message] || "Sorry, I don't understand that yet.";
+      setTimeout(() => {
+        addMessage(reply, "bot");
+      }, 500);
+
+      input.value = "";
+    }
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("msg", sender);
+      msgDiv.textContent = text;
+      const messages = document.getElementById("messages");
+      messages.appendChild(msgDiv);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // Allow sending messages with Enter key
+    document.getElementById("userInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
